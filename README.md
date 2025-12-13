@@ -51,5 +51,6 @@ print(path.analyze_modes())  # Shows ['EQUAL', 'EQUAL', ...]
 
 # Analyze 3-SAT (NP-complete)
 sat = Protocol("3-SAT")  
-print(sat.analyze_modes())  # Shows ['DEPENDENT', 'INDEPENDENT', ...]
+print(sat.analyze_modes())  # Shows ['DEPENDENT', 'INDEPENDENT', ...]https://github.com/talktowahadti-cloud/Solver-checker-logic.git
+
 
