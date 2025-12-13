@@ -43,4 +43,13 @@ pip install -r requirements.txt
 # Run examples
 python src/examples/path_vs_sat.py
 python src/examples/visualize_modes.py Solver-checker-logic
-Program on computational complexity,( NP vs P type) 
+Program on computational complexity,( NP vs P type) from scl import Protocol
+
+# Analyze PATH (P problem)
+path = Protocol("PATH")
+print(path.analyze_modes())  # Shows ['EQUAL', 'EQUAL', ...]
+
+# Analyze 3-SAT (NP-complete)
+sat = Protocol("3-SAT")  
+print(sat.analyze_modes())  # Shows ['DEPENDENT', 'INDEPENDENT', ...]
+
