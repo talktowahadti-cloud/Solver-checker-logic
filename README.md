@@ -53,4 +53,31 @@ print(path.analyze_modes())  # Shows ['EQUAL', 'EQUAL', ...]
 sat = Protocol("3-SAT")  
 print(sat.analyze_modes())  # Shows ['DEPENDENT', 'INDEPENDENT', ...]https://github.com/talktowahadti-cloud/Solver-checker-logic.git
 
+#\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{stmaryrd}
 
+\title{Solver-Checker Logic: An Epistemic Framework for Computational Complexity}
+\author{\IEEEauthorblockN{Your Name}
+\IEEEauthorblockA{\textit{Your Affiliation} \\
+\textit{Optional: Co-author names} \\
+Email: your.email@example.com}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We introduce Solver-Checker Logic (SCL), a novel epistemic framework that refines computational complexity theory by making explicit the relational dynamics between problem-solving agents. Traditional complexity classes like P and NP are defined via time bounds and existential quantification; SCL instead characterizes problems by the necessary \emph{knowledge relationships} between a \emph{Solver} (which constructs candidate solutions) and a \emph{Checker} (which verifies them). We define three fundamental relational modes: \textbf{Independent} (no interaction), \textbf{Dependent} (interactive guidance), and \textbf{Equal} (unified role). 
+
+Through formal analysis, we demonstrate that problems in \textbf{P} admit protocols operating entirely in Equal mode, where the Solver maintains polynomial-time knowledge of solution feasibility. In contrast, we prove that \textbf{NP-complete} problems force Independent-mode episodes in any correct protocol—the Solver encounters choice points where it cannot determine feasibility without exponential exploration, creating an epistemic separation from the Checker. We formalize SCL as a multi-agent epistemic logic with temporal and dynamic modalities, provide a model-checking algorithm, and establish connections to descriptive complexity, interactive proof systems, and circuit lower bounds. 
+
+This framework recasts the P versus NP question as an inquiry into necessary knowledge separation rather than pure time complexity, suggesting new proof strategies and offering intuitive bridges to epistemology, algorithmic design, and computational education.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Computational Complexity, Epistemic Logic, P vs NP, Interactive Computation, Formal Verification, Knowledge Representation
+\end{IEEEkeywords}
