@@ -1,0 +1,54 @@
+#"""
+Visualize relational modes in computational problems
+"""
+import matplotlib.pyplot as plt
+import networkx as nx
+
+def create_mode_graph():
+    """Create visualization of mode transitions"""
+    G = nx.DiGraph()
+    
+    # Nodes represent computational states
+    states = ['Start', 'Explore', 'Decide', 'Verify', 'Complete']
+    modes = ['Equal', 'Dependent', 'Independent', 'Equal', 'Equal']
+    
+    for state, mode in zip(states, modes):
+        G.add_node(state, mode=mode)
+    
+    # Edges represent transitions
+    edges = [('Start', 'Explore'), ('Explore', 'Decide'),
+             ('Decide', 'Verify'), ('Verify', 'Complete')]
+    G.add_edges_from(edges)
+    
+    # Color nodes by mode
+    color_map = {'Equal': 'green', 'Dependent': 'yellow', 'Independent': 'red'}
+    node_colors = [color_map[G.nodes[n]['mode']] for n in G.nodes()]
+    
+    # Draw
+    pos = nx.spring_layout(G, seed=42)
+    plt.figure(figsize=(10, 6))
+    
+    nx.draw_networkx_nodes(G, pos, node_color=node_colors, node_size=2000)
+    nx.draw_networkx_edges(G, pos, arrowstyle='->', arrowsize=20)
+    nx.draw_networkx_labels(G, pos)
+    
+    # Legend
+    for mode, color in color_map.items():
+        plt.scatter([], [], c=color, label=f'{mode} Mode', s=100)
+    
+    plt.title("SCL Mode Transitions in Computation", fontsize=16)
+    plt.legend(scatterpoints=1, frameon=False, labelspacing=1)
+    plt.axis('off')
+    plt.tight_layout()
+    plt.savefig('mode_transitions.png', dpi=150)
+    plt.show()
+    
+    return G
+
+if __name__ == "__main__":
+    print("Generating mode visualization...")
+    G = create_mode_graph()
+    print(f"Graph created with {len(G.nodes())} states")
+    print("States and their modes:")
+    for node in G.nodes(data=True):
+        print(f"  {node[0]}: {node[1]['mode']} mode")
